@@ -11,44 +11,76 @@
     :root {
       --bg: #0f172a;
       --panel: #1e293b;
+      --input-bg: #0f172a;
       --border: #334155;
       --text: #f8fafc;
       --muted: #94a3b8;
       --accent: #2563eb;
       --danger: #dc2626;
       --success: #16a34a;
+      --preview-bg: #090d16;
+      --th-bg: #0f172a;
     }
+    body.light-theme {
+      --bg: #f1f5f9;
+      --panel: #ffffff;
+      --input-bg: #f8fafc;
+      --border: #cbd5e1;
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #1d4ed8;
+      --danger: #dc2626;
+      --success: #15803d;
+      --preview-bg: #cbd5e1;
+      --th-bg: #e2e8f0;
+    }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; display: flex; flex-direction: column; transition: background 0.2s, color 0.2s; }
     .hidden { display: none !important; }
     
-    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    #snow-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100vw;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 9999;
+    }
+
+    header { background: var(--panel); border-bottom: 1px solid var(--border); padding: 12px 24px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; position: relative; z-index: 20; }
     .brand { font-weight: 700; font-size: 16px; letter-spacing: 0.5px; display: flex; align-items: center; gap: 12px; }
     .brand-logo { height: 34px; width: auto; border-radius: 4px; border: 1px solid var(--border); object-fit: cover; }
-    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
-    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 14px; transition: opacity 0.15s; }
+    .nav-tabs { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    button { background: var(--accent); color: #fff; border: none; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-weight: 500; font-size: 14px; transition: opacity 0.15s; display: inline-flex; align-items: center; gap: 6px; }
     button:hover { opacity: 0.9; }
-    button.secondary { background: #334155; }
-    button.secondary.active { background: var(--accent); }
+    button.secondary { background: #334155; color: #f8fafc; }
+    body.light-theme button.secondary { background: #e2e8f0; color: #0f172a; }
+    button.secondary.active { background: var(--accent); color: #ffffff; }
     button.danger { background: var(--danger); }
     button.success { background: var(--success); }
+    button.small { padding: 5px 10px; font-size: 12px; }
+
+    .main-content { flex: 1; position: relative; z-index: 10; }
 
     .auth-box { max-width: 440px; margin: 50px auto; background: var(--panel); padding: 28px; border-radius: 10px; border: 1px solid var(--border); }
     .auth-box h2 { margin-bottom: 18px; font-size: 20px; text-align: center; }
     .auth-logo { display: block; height: 64px; margin: 0 auto 14px auto; border-radius: 6px; border: 1px solid var(--border); }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; }
-    input, select, textarea { width: 100%; padding: 9px 12px; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; color: #fff; font-size: 14px; font-family: inherit; }
+    input, select, textarea { width: 100%; padding: 9px 12px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; color: var(--text); font-size: 14px; font-family: inherit; }
+    input:disabled, select:disabled { opacity: 0.6; cursor: not-allowed; }
     input::placeholder, textarea::placeholder { color: #64748b; opacity: 1; }
     input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
     
-    .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 14px 0; padding: 10px; background: #0f172a; border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
+    .checkbox-group { display: flex; align-items: center; gap: 10px; margin: 12px 0; padding: 10px; background: var(--input-bg); border: 1px solid var(--border); border-radius: 6px; cursor: pointer; }
     .checkbox-group input[type="checkbox"] { width: 18px; height: 18px; cursor: pointer; }
-    .checkbox-group label { margin: 0; font-size: 14px; color: #f8fafc; cursor: pointer; }
+    .checkbox-group span { font-size: 14px; color: var(--text); }
 
     .workspace { display: grid; grid-template-columns: 430px 1fr; gap: 24px; padding: 24px; max-width: 1500px; margin: 0 auto; }
     .controls { background: var(--panel); padding: 20px; border-radius: 10px; border: 1px solid var(--border); height: fit-content; }
-    .preview-area { display: flex; flex-direction: column; align-items: center; background: #090d16; padding: 24px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; }
+    .preview-area { display: flex; flex-direction: column; align-items: center; background: var(--preview-bg); padding: 24px; border-radius: 10px; border: 1px solid var(--border); overflow-x: auto; }
 
     .a4-page {
       width: 794px;
@@ -60,13 +92,12 @@
       font-size: 15px;
       line-height: 1.45;
       position: relative;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+      box-shadow: 0 10px 30px rgba(0,0,0,0.45);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
     }
 
-    /* Штамп Совершенно секретно */
     .secret-stamp {
       position: absolute;
       top: 32px;
@@ -121,49 +152,403 @@
       pointer-events: none;
     }
 
-    .container { max-width: 1200px; margin: 24px auto; padding: 0 24px; }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; max-width: 560px; margin: 0 auto; }
-    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; margin-top: 14px; }
+    .container { max-width: 1250px; margin: 24px auto; padding: 0 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; max-width: 580px; margin: 0 auto 24px auto; }
+    table { width: 100%; border-collapse: collapse; background: var(--panel); border-radius: 8px; overflow: hidden; margin-top: 14px; border: 1px solid var(--border); }
     th, td { padding: 12px 15px; text-align: left; border-bottom: 1px solid var(--border); font-size: 14px; }
-    th { background: #0f172a; color: var(--muted); font-weight: 600; }
+    th { background: var(--th-bg); color: var(--muted); font-weight: 600; }
     .badge { padding: 3px 8px; border-radius: 4px; font-size: 12px; font-weight: 600; }
     .badge.pending { background: #854d0e; color: #fef08a; }
     .badge.agent { background: #1e40af; color: #dbeafe; }
     .badge.admin { background: #7f1d1d; color: #fee2e2; }
-    .notice-bar { background: #1e293b; border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+    .notice-bar { background: var(--panel); border: 1px solid var(--border); border-left: 4px solid var(--accent); padding: 12px 16px; border-radius: 6px; margin-bottom: 14px; font-size: 14px; color: var(--muted); }
+
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,0.65); display: flex; align-items: center; justify-content: center; z-index: 1000; padding: 16px; }
+    .modal-box { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 24px; width: 100%; max-width: 460px; }
+
+    footer { background: var(--panel); border-top: 1px solid var(--border); padding: 14px 24px; text-align: center; font-size: 13px; color: var(--muted); position: relative; z-index: 20; margin-top: auto; }
+    .discord-pill { display: inline-flex; align-items: center; gap: 6px; background: #5865F2; color: #ffffff; padding: 4px 10px; border-radius: 999px; font-weight: 600; font-size: 12px; cursor: pointer; margin-left: 6px; border: none; }
+    .discord-pill:hover { opacity: 0.9; }
   </style>
 </head>
 <body>
 
+  <canvas id="snow-canvas"></canvas>
+
   <header id="navbar" class="hidden">
     <div class="brand">
       <img src="assets/logo.png" class="brand-logo" alt="Флаг ФСБ" onerror="this.style.display='none'">
-      <span>ФСБ РОССИИ ОНЛАЙН — АИС «ДОКУМЕНТООБОРОТ»</span>
+      <span>❄️ ФСБ РОССИИ ОНЛАЙН — АИС «ДОКУМЕНТООБОРОТ»</span>
     </div>
     <div class="nav-tabs">
-      <button id="tab-btn-editor" class="secondary active" onclick="showTab('editor')">Конструктор бланков</button>
-      <button id="tab-btn-registry" class="secondary hidden" onclick="showTab('registry')">Общая история документов</button>
-      <button id="tab-btn-profile" class="secondary" onclick="showTab('profile')">Личный кабинет</button>
-      <button id="tab-btn-admin" class="secondary hidden" onclick="showTab('admin')">Заявки на доступ</button>
+      <button id="tab-btn-editor" class="secondary active" onclick="showTab('editor')">📄 Конструктор</button>
+      <button id="tab-btn-registry" class="secondary hidden" onclick="showTab('registry')">📚 История документов</button>
+      <button id="tab-btn-appeal" class="secondary" onclick="showTab('appeal')">✉️ Обращение</button>
+      <button id="tab-btn-profile" class="secondary" onclick="showTab('profile')">👤 Кабинет и Настройки</button>
+      <button id="tab-btn-admin" class="secondary hidden" onclick="showTab('admin')">🛡 Админ-панель</button>
       <button class="danger" onclick="logout()">Выйти</button>
     </div>
   </header>
 
-  <div id="auth-view" class="auth-box">
-    <img src="assets/logo.png" class="auth-logo" alt="Флаг ФСБ" onerror="this.style.display='none'">
-    <h2 id="auth-title">Вход в систему ФСБ РО</h2>
-    <div id="reg-fields" class="hidden">
+  <div class="main-content">
+    <div id="auth-view" class="auth-box">
+      <img src="assets/logo.png" class="auth-logo" alt="Флаг ФСБ" onerror="this.style.display='none'">
+      <h2 id="auth-title">❄️ Вход в систему ФСБ РО</h2>
+      <div id="reg-fields" class="hidden">
+        <div class="form-group">
+          <label>Игровой Никнейм (Имя Фамилия)</label>
+          <input type="text" id="reg-nick" placeholder="Например: Александр Чайка">
+        </div>
+        <div class="form-group">
+          <label>Звание</label>
+          <input type="text" id="reg-rank" placeholder="Например: Ст. лейтенант">
+        </div>
+        <div class="form-group">
+          <label>Подразделение</label>
+          <select id="reg-dept">
+            <option value="СКР">СКР — Управление «М»</option>
+            <option value="СУ">СУ — Следственное управление</option>
+            <option value="ОСБ">ОСБ — Отдел собственной безопасности</option>
+            <option value="СЭБ">СЭБ — Управление «К»</option>
+            <option value="ЦСН">ЦСН — Центр специального назначения</option>
+            <option value="УБТ">УБТ — Управление по борьбе с терроризмом</option>
+            <option value="ДИР">ДИР — Директор ФСБ РО</option>
+            <option value="ЦА">ЦА — Центральный аппарат</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Должность</label>
+          <input type="text" id="reg-pos" placeholder="Например: Оперуполномоченный СКР-М">
+        </div>
+        <div class="form-group">
+          <label>Номер жетона / позывной</label>
+          <input type="text" id="reg-badge" placeholder="Например: 76539">
+        </div>
+      </div>
       <div class="form-group">
-        <label>Игровой Никнейм (Имя Фамилия)</label>
-        <input type="text" id="reg-nick" placeholder="Например: Александр Чайка">
+        <label>Электронная почта</label>
+        <input type="email" id="auth-email" placeholder="Введите почту (например: agent@fsb-ro.ru)">
+      </div>
+      <div class="form-group">
+        <label>Пароль</label>
+        <input type="password" id="auth-pass" placeholder="Введите пароль (минимум 6 символов)">
+      </div>
+      <button style="width:100%; margin-bottom:10px;" onclick="handleAuth()" id="auth-submit-btn">Войти</button>
+      <button class="secondary" style="width:100%;" onclick="toggleAuthMode()" id="auth-toggle-btn">Подать заявку на регистрацию</button>
+      <p id="auth-msg" style="margin-top:12px; font-size:13px; color:#facc15;"></p>
+    </div>
+
+    <div id="pending-view" class="auth-box hidden" style="text-align:center;">
+      <h2>⏳ Заявка на рассмотрении</h2>
+      <p style="color:var(--muted); margin: 14px 0 20px;">Ваш аккаунт зарегистрирован и ожидает подтверждения руководства (Администратора ФСБ РО).</p>
+      <button class="secondary" onclick="logout()">Выйти из аккаунта</button>
+    </div>
+
+    <div id="editor-view" class="workspace hidden">
+      <div class="controls">
+        <h3 style="margin-bottom:14px;">Параметры документа</h3>
+        
+        <div class="form-group">
+          <label>Тип акта (сбрасывает базовый текст шаблона)</label>
+          <select id="doc-type" onchange="onDocTypeChange()">
+            <option value="РАПОРТ">Рапорт</option>
+            <option value="ПРИКАЗ">Приказ (с гербом)</option>
+            <option value="РАСПОРЯЖЕНИЕ">Распоряжение (с гербом)</option>
+            <option value="ПОСТАНОВЛЕНИЕ">Постановление (с гербом)</option>
+            <option value="ПРОТОКОЛ">Протокол</option>
+          </select>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>Индекс (Единая нумерация)</label>
+            <select id="doc-prefix" onchange="renderPreview()">
+              <optgroup label="Общие и руководящие">
+                <option value="ФСБ">ФСБ — Общий приказ</option>
+                <option value="ДИР">ДИР — Директор ФСБ</option>
+                <option value="ЦА">ЦА — Центральный аппарат</option>
+                <option value="КЛГ">КЛГ — Коллегия ФСБ</option>
+                <option value="ОСБ">ОСБ — Собственная безопасность</option>
+                <option value="КОМ">КОМ — Комендантское упр.</option>
+                <option value="СЕК">СЕК — Секретариат</option>
+                <option value="НАК">НАК — Антитеррор. комитет</option>
+              </optgroup>
+              <optgroup label="Первая служба">
+                <option value="СКР" selected>СКР — Управление «М»</option>
+                <option value="ДВКР">ДВКР — Военная контрразведка</option>
+                <option value="СУ">СУ — Следственное упр.</option>
+              </optgroup>
+              <optgroup label="Вторая служба">
+                <option value="УБТ">УБТ — Борьба с терроризмом</option>
+                <option value="ЦСН">ЦСН — Центр спец. назначения</option>
+              </optgroup>
+              <optgroup label="Четвёртая и Шестая службы">
+                <option value="СЭБ">СЭБ — Упр. «К» (Экон. без.)</option>
+                <option value="КС">КС — Кадровая служба</option>
+                <option value="АКД">АКД — Академия ФСБ</option>
+                <option value="ИПОС">ИПОС — Инст. подготовки</option>
+                <option value="ИППКС">ИППКС — Инст. повышения кв.</option>
+              </optgroup>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Суффикс (необязательно)</label>
+            <select id="doc-suffix" onchange="renderPreview()">
+              <option value="">Без суффикса</option>
+              <option value="ОШ">ОШ — Орг.-штатный</option>
+              <option value="ЛС">ЛС — Личный состав</option>
+              <option value="ОД">ОД — Основная деят.</option>
+            </select>
+          </div>
+        </div>
+
+        <label class="checkbox-group" for="doc-secret">
+          <input type="checkbox" id="doc-secret" onchange="renderPreview()">
+          <span>Поставить гриф «СОВЕРШЕННО СЕКРЕТНО»</span>
+        </label>
+
+        <div class="form-group" id="group-doc-to">
+          <label>Кому адресовано (шапка справа)</label>
+          <textarea id="doc-to" rows="3" placeholder="Начальнику следственного управления ФСБ РО лейтенанту А. Чайке" oninput="renderPreview()"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Подзаголовок документа (о чём документ)</label>
+          <input type="text" id="doc-sub" placeholder="Кратко укажите суть документа" oninput="renderPreview()">
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>Дата составления</label>
+            <input type="text" id="doc-date" placeholder="«28» декабря 2026 г." oninput="renderPreview()">
+          </div>
+          <div class="form-group">
+            <label>Город</label>
+            <input type="text" id="doc-city" placeholder="г. Москва" oninput="renderPreview()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Основной текст документа</label>
+          <textarea id="doc-body" rows="7" placeholder="Введите основной текст документа..." oninput="renderPreview()"></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>Должность составителя (внизу слева)</label>
+          <textarea id="doc-author-pos" rows="3" placeholder="Укажите вашу должность и ведомство" oninput="renderPreview()"></textarea>
+        </div>
+
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
+          <div class="form-group">
+            <label>Ваше звание</label>
+            <input type="text" id="doc-rank" placeholder="Например: Ст. лейтенант" oninput="renderPreview()">
+          </div>
+          <div class="form-group">
+            <label>Инициалы и номер жетона</label>
+            <input type="text" id="doc-initials" placeholder="Например: А.Ч. | 76539" oninput="renderPreview()">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Текст рукописной росписи</label>
+          <input type="text" id="doc-sign-text" placeholder="Введите инициалы для авто-росписи" oninput="renderPreview()">
+        </div>
+
+        <button class="success" style="width:100%; margin-bottom:10px;" onclick="registerAndAssignNumber()">1. Присвоить № из единой базы</button>
+        <button style="width:100%;" onclick="downloadPNG()">2. Скачать готовый бланк (PNG)</button>
+      </div>
+
+      <div class="preview-area">
+        <div id="a4-sheet" class="a4-page">
+          <div id="view-secret" class="secret-stamp hidden">
+            СОВЕРШЕННО СЕКРЕТНО
+            <span>Экз. № 1</span>
+          </div>
+
+          <div>
+            <img id="view-emblem" src="assets/emblem.png" class="doc-emblem hidden" alt="Герб ФСБ">
+            <div id="view-to" class="doc-header-right"></div>
+            <div id="view-title" class="doc-title">Р А П О Р Т</div>
+            <div id="view-sub" class="doc-subtitle"></div>
+            <div class="doc-meta">
+              <span id="view-date"></span>
+              <span id="view-city"></span>
+              <span id="view-number">№ СКР-ЧЕРНОВИК</span>
+            </div>
+            <div id="view-body" class="doc-body"></div>
+          </div>
+
+          <div class="doc-footer">
+            <div id="view-author-pos" class="doc-author-pos"></div>
+            <div class="doc-sign-row">
+              <div class="sign-col">
+                <div id="view-rank" class="sign-line"></div>
+                <div class="sign-hint">(звание)</div>
+              </div>
+              <div class="sign-col" style="position:relative;">
+                <img src="assets/stamp.png" class="doc-stamp" alt="Печать ФСБ РО">
+                <div id="view-sign" class="sign-line handwritten-sign"></div>
+                <div class="sign-hint">(подпись)</div>
+              </div>
+              <div class="sign-col">
+                <div id="view-initials" class="sign-line"></div>
+                <div class="sign-hint">(фамилия, инициалы)</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="appeal-view" class="container hidden">
+      <div class="card">
+        <h2 style="margin-bottom: 8px;">✉️ Обращение к администрации сайта</h2>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 18px;">Здесь вы можете предложить улучшение функционала, сообщить об ошибке или оставить обращение администрации портала.</p>
+        
+        <div class="form-group">
+          <label>Тема обращения</label>
+          <select id="appeal-topic">
+            <option value="Предложение по улучшению">Предложение по улучшению сайта</option>
+            <option value="Новый шаблон документа">Запрос на добавление нового шаблона</option>
+            <option value="Ошибка / Баг">Сообщение об ошибке на сайте</option>
+            <option value="Смена подразделения / данных">Запрос на перевод в другое подразделение</option>
+            <option value="Другое">Другой вопрос администрации</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Текст обращения</label>
+          <textarea id="appeal-text" rows="5" placeholder="Подробно опишите ваше предложение или проблему..."></textarea>
+        </div>
+
+        <button class="success" style="width: 100%;" onclick="submitAppeal()">Отправить обращение</button>
+        <p id="appeal-msg" style="margin-top: 12px; font-size: 13px; text-align: center;"></p>
+      </div>
+    </div>
+
+    <div id="profile-view" class="container hidden">
+      <div class="card">
+        <h2 style="margin-bottom: 8px;">👤 Личный кабинет сотрудника</h2>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 18px;">Смена подразделения доступна только администраторам сайта (оставить заявку на перевод можно во вкладке «Обращение»).</p>
+        
+        <div class="form-group">
+          <label>Игровой Никнейм (Имя Фамилия)</label>
+          <input type="text" id="prof-nick" placeholder="Введите ваше Имя и Фамилию">
+        </div>
+        <div class="form-group">
+          <label>Текущее звание</label>
+          <input type="text" id="prof-rank" placeholder="Например: Капитан">
+        </div>
+        <div class="form-group">
+          <label>Подразделение (изменяется только администратором)</label>
+          <select id="prof-dept" disabled>
+            <option value="СКР">СКР — Управление «М»</option>
+            <option value="СУ">СУ — Следственное управление</option>
+            <option value="ОСБ">ОСБ — Отдел собственной безопасности</option>
+            <option value="СЭБ">СЭБ — Управление «К»</option>
+            <option value="ЦСН">ЦСН — Центр специального назначения</option>
+            <option value="УБТ">УБТ — Управление по борьбе с терроризмом</option>
+            <option value="ДИР">ДИР — Директор ФСБ РО</option>
+            <option value="ЦА">ЦА — Центральный аппарат</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Должность</label>
+          <input type="text" id="prof-pos" placeholder="Например: Старший оперуполномоченный">
+        </div>
+        <div class="form-group">
+          <label>Номер жетона / позывной</label>
+          <input type="text" id="prof-badge" placeholder="Например: 76539">
+        </div>
+
+        <button class="success" style="width: 100%;" onclick="saveProfile()">Сохранить личные данные</button>
+        <p id="prof-msg" style="margin-top: 12px; font-size: 13px; color: #4ade80; text-align: center;"></p>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-bottom: 8px;">⚙️ Настройки оформления сайта</h3>
+        <p style="color: var(--muted); font-size: 13px; margin-bottom: 16px;">Персональные настройки сохраняются в вашем браузере.</p>
+
+        <div class="form-group">
+          <label>Цветовая тема интерфейса</label>
+          <select id="pref-theme" onchange="updateSitePreferences()">
+            <option value="dark">🌙 Тёмная тема (ночная)</option>
+            <option value="light">☀️ Светлая тема (дневная)</option>
+          </select>
+        </div>
+
+        <label class="checkbox-group" for="pref-snow">
+          <input type="checkbox" id="pref-snow" checked onchange="updateSitePreferences()">
+          <span>❄️ Новогодний снег по бокам сайта</span>
+        </label>
+      </div>
+    </div>
+
+    <div id="registry-view" class="container hidden">
+      <h2 style="margin-bottom:10px;">📚 Общая история генерации документов ФСБ РО</h2>
+      <div class="notice-bar">Доступ к полному архиву выданных номеров открыт только для сотрудников Центрального аппарата (ЦА), Директора ФСБ (ДИР) и администраторов сайта.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Рег. номер</th>
+            <th>Тип документа</th>
+            <th>Тема / Основание</th>
+            <th>Исполнитель (сотрудник)</th>
+            <th>Дата и время генерации</th>
+          </tr>
+        </thead>
+        <tbody id="registry-table"></tbody>
+      </table>
+    </div>
+
+    <div id="admin-view" class="container hidden">
+      <h2 style="margin-bottom:12px;">🛡 Управление составом и правами доступа</h2>
+      <div class="notice-bar">Администратор может редактировать Имя Фамилию, звание, отдел и должность любого сотрудника, а также подтверждать новые заявки.</div>
+      <table>
+        <thead>
+          <tr>
+            <th>Сотрудник (Имя Фамилия)</th>
+            <th>Звание / Должность</th>
+            <th>Отдел / Жетон</th>
+            <th>Статус</th>
+            <th>Действия</th>
+          </tr>
+        </thead>
+        <tbody id="users-table"></tbody>
+      </table>
+
+      <h2 style="margin: 34px 0 12px 0;">✉️ Входящие обращения и предложения от игроков</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Дата</th>
+            <th>Отправитель</th>
+            <th>Тема</th>
+            <th>Сообщение</th>
+            <th>Статус</th>
+          </tr>
+        </thead>
+        <tbody id="appeals-table"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <div id="edit-user-modal" class="modal-backdrop hidden">
+    <div class="modal-box">
+      <h3 style="margin-bottom: 14px;">Редактирование данных сотрудника</h3>
+      <input type="hidden" id="edit-u-id">
+      <div class="form-group">
+        <label>Имя Фамилия (Никнейм)</label>
+        <input type="text" id="edit-u-nick">
       </div>
       <div class="form-group">
         <label>Звание</label>
-        <input type="text" id="reg-rank" placeholder="Например: Ст. лейтенант">
+        <input type="text" id="edit-u-rank">
       </div>
       <div class="form-group">
-        <label>Подразделение</label>
-        <select id="reg-dept">
+        <label>Подразделение (Отдел)</label>
+        <select id="edit-u-dept">
           <option value="СКР">СКР — Управление «М»</option>
           <option value="СУ">СУ — Следственное управление</option>
           <option value="ОСБ">ОСБ — Отдел собственной безопасности</option>
@@ -176,264 +561,25 @@
       </div>
       <div class="form-group">
         <label>Должность</label>
-        <input type="text" id="reg-pos" placeholder="Например: Оперуполномоченный СКР-М">
+        <input type="text" id="edit-u-pos">
       </div>
       <div class="form-group">
-        <label>Номер жетона / позывной</label>
-        <input type="text" id="reg-badge" placeholder="Например: 76539">
+        <label>Номер жетона</label>
+        <input type="text" id="edit-u-badge">
       </div>
-    </div>
-    <div class="form-group">
-      <label>Электронная почта</label>
-      <input type="email" id="auth-email" placeholder="Введите почту (например: agent@fsb-ro.ru)">
-    </div>
-    <div class="form-group">
-      <label>Пароль</label>
-      <input type="password" id="auth-pass" placeholder="Введите пароль (минимум 6 символов)">
-    </div>
-    <button style="width:100%; margin-bottom:10px;" onclick="handleAuth()" id="auth-submit-btn">Войти</button>
-    <button class="secondary" style="width:100%;" onclick="toggleAuthMode()" id="auth-toggle-btn">Подать заявку на регистрацию</button>
-    <p id="auth-msg" style="margin-top:12px; font-size:13px; color:#facc15;"></p>
-  </div>
-
-  <div id="pending-view" class="auth-box hidden" style="text-align:center;">
-    <h2>⏳ Заявка на рассмотрении</h2>
-    <p style="color:var(--muted); margin: 14px 0 20px;">Ваш аккаунт зарегистрирован и ожидает подтверждения руководства (Администратора ФСБ РО).</p>
-    <button class="secondary" onclick="logout()">Выйти из аккаунта</button>
-  </div>
-
-  <div id="editor-view" class="workspace hidden">
-    <div class="controls">
-      <h3 style="margin-bottom:14px;">Параметры документа</h3>
-      
-      <div class="form-group">
-        <label>Тип акта (сбрасывает шаблон документа)</label>
-        <select id="doc-type" onchange="onDocTypeChange()">
-          <option value="РАПОРТ">Рапорт</option>
-          <option value="ПРИКАЗ">Приказ (с гербом)</option>
-          <option value="РАСПОРЯЖЕНИЕ">Распоряжение (с гербом)</option>
-          <option value="ПОСТАНОВЛЕНИЕ">Постановление (с гербом)</option>
-          <option value="ПРОТОКОЛ">Протокол</option>
-        </select>
-      </div>
-
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label>Индекс (Единая нумерация)</label>
-          <select id="doc-prefix" onchange="renderPreview()">
-            <optgroup label="Общие и руководящие">
-              <option value="ФСБ">ФСБ — Общий приказ</option>
-              <option value="ДИР">ДИР — Директор ФСБ</option>
-              <option value="ЦА">ЦА — Центральный аппарат</option>
-              <option value="КЛГ">КЛГ — Коллегия ФСБ</option>
-              <option value="ОСБ">ОСБ — Собственная безопасность</option>
-              <option value="КОМ">КОМ — Комендантское упр.</option>
-              <option value="СЕК">СЕК — Секретариат</option>
-              <option value="НАК">НАК — Антитеррор. комитет</option>
-            </optgroup>
-            <optgroup label="Первая служба">
-              <option value="СКР" selected>СКР — Управление «М»</option>
-              <option value="ДВКР">ДВКР — Военная контрразведка</option>
-              <option value="СУ">СУ — Следственное упр.</option>
-            </optgroup>
-            <optgroup label="Вторая служба">
-              <option value="УБТ">УБТ — Борьба с терроризмом</option>
-              <option value="ЦСН">ЦСН — Центр спец. назначения</option>
-            </optgroup>
-            <optgroup label="Четвёртая и Шестая службы">
-              <option value="СЭБ">СЭБ — Упр. «К» (Экон. без.)</option>
-              <option value="КС">КС — Кадровая служба</option>
-              <option value="АКД">АКД — Академия ФСБ</option>
-              <option value="ИПОС">ИПОС — Инст. подготовки</option>
-              <option value="ИППКС">ИППКС — Инст. повышения кв.</option>
-            </optgroup>
-          </select>
-        </div>
-
-        <div class="form-group">
-          <label>Суффикс (необязательно)</label>
-          <select id="doc-suffix" onchange="renderPreview()">
-            <option value="">Без суффикса</option>
-            <option value="ОШ">ОШ — Орг.-штатный</option>
-            <option value="ЛС">ЛС — Личный состав</option>
-            <option value="ОД">ОД — Основная деят.</option>
-          </select>
-        </div>
-      </div>
-
-      <label class="checkbox-group" for="doc-secret">
-        <input type="checkbox" id="doc-secret" onchange="renderPreview()">
-        <span>Поставить гриф «СОВЕРШЕННО СЕКРЕТНО»</span>
-      </label>
-
-      <div class="form-group" id="group-doc-to">
-        <label>Кому адресовано (шапка справа)</label>
-        <textarea id="doc-to" rows="3" placeholder="Начальнику следственного управления ФСБ РО лейтенанту А. Чайке" oninput="renderPreview()"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Подзаголовок документа (о чём документ)</label>
-        <input type="text" id="doc-sub" placeholder="Кратко укажите суть документа" oninput="renderPreview()">
-      </div>
-
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label>Дата составления</label>
-          <input type="text" id="doc-date" placeholder="«28» декабря 2026 г." oninput="renderPreview()">
-        </div>
-        <div class="form-group">
-          <label>Город</label>
-          <input type="text" id="doc-city" placeholder="г. Москва" oninput="renderPreview()">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Основной текст документа</label>
-        <textarea id="doc-body" rows="7" placeholder="Введите основной текст документа..." oninput="renderPreview()"></textarea>
-      </div>
-
-      <div class="form-group">
-        <label>Должность составителя (внизу слева)</label>
-        <textarea id="doc-author-pos" rows="3" placeholder="Укажите вашу должность и ведомство" oninput="renderPreview()"></textarea>
-      </div>
-
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <div class="form-group">
-          <label>Ваше звание</label>
-          <input type="text" id="doc-rank" placeholder="Например: Ст. лейтенант" oninput="renderPreview()">
-        </div>
-        <div class="form-group">
-          <label>Инициалы и номер жетона</label>
-          <input type="text" id="doc-initials" placeholder="Например: А.Ч. | 76539" oninput="renderPreview()">
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>Текст рукописной росписи</label>
-        <input type="text" id="doc-sign-text" placeholder="Введите инициалы для авто-росписи" oninput="renderPreview()">
-      </div>
-
-      <button class="success" style="width:100%; margin-bottom:10px;" onclick="registerAndAssignNumber()">1. Присвоить № из единой базы</button>
-      <button style="width:100%;" onclick="downloadPNG()">2. Скачать готовый бланк (PNG)</button>
-    </div>
-
-    <div class="preview-area">
-      <div id="a4-sheet" class="a4-page">
-        <div id="view-secret" class="secret-stamp hidden">
-          СОВЕРШЕННО СЕКРЕТНО
-          <span>Экз. № 1</span>
-        </div>
-
-        <div>
-          <img id="view-emblem" src="assets/emblem.png" class="doc-emblem hidden" alt="Герб ФСБ">
-          <div id="view-to" class="doc-header-right"></div>
-          <div id="view-title" class="doc-title">Р А П О Р Т</div>
-          <div id="view-sub" class="doc-subtitle"></div>
-          <div class="doc-meta">
-            <span id="view-date"></span>
-            <span id="view-city"></span>
-            <span id="view-number">№ СКР-ЧЕРНОВИК</span>
-          </div>
-          <div id="view-body" class="doc-body"></div>
-        </div>
-
-        <div class="doc-footer">
-          <div id="view-author-pos" class="doc-author-pos"></div>
-          <div class="doc-sign-row">
-            <div class="sign-col">
-              <div id="view-rank" class="sign-line"></div>
-              <div class="sign-hint">(звание)</div>
-            </div>
-            <div class="sign-col" style="position:relative;">
-              <img src="assets/stamp.png" class="doc-stamp" alt="Печать ФСБ РО">
-              <div id="view-sign" class="sign-line handwritten-sign"></div>
-              <div class="sign-hint">(подпись)</div>
-            </div>
-            <div class="sign-col">
-              <div id="view-initials" class="sign-line"></div>
-              <div class="sign-hint">(фамилия, инициалы)</div>
-            </div>
-          </div>
-        </div>
+      <div style="display:flex; gap:10px; justify-content: flex-end; margin-top: 16px;">
+        <button class="secondary" onclick="closeEditModal()">Отмена</button>
+        <button class="success" onclick="saveAdminUserEdit()">Сохранить изменения</button>
       </div>
     </div>
   </div>
 
-  <!-- Вкладка: Личный кабинет сотрудника -->
-  <div id="profile-view" class="container hidden">
-    <div class="card">
-      <h2 style="margin-bottom: 8px;">Личный кабинет сотрудника</h2>
-      <p style="color: var(--muted); font-size: 13px; margin-bottom: 18px;">Изменённые данные автоматически подставляются во все новые бланки.</p>
-      
-      <div class="form-group">
-        <label>Игровой Никнейм (Имя Фамилия)</label>
-        <input type="text" id="prof-nick" placeholder="Введите ваше Имя и Фамилию">
-      </div>
-      <div class="form-group">
-        <label>Текущее звание</label>
-        <input type="text" id="prof-rank" placeholder="Например: Капитан">
-      </div>
-      <div class="form-group">
-        <label>Подразделение</label>
-        <select id="prof-dept">
-          <option value="СКР">СКР — Управление «М»</option>
-          <option value="СУ">СУ — Следственное управление</option>
-          <option value="ОСБ">ОСБ — Отдел собственной безопасности</option>
-          <option value="СЭБ">СЭБ — Управление «К»</option>
-          <option value="ЦСН">ЦСН — Центр специального назначения</option>
-          <option value="УБТ">УБТ — Управление по борьбе с терроризмом</option>
-          <option value="ДИР">ДИР — Директор ФСБ РО</option>
-          <option value="ЦА">ЦА — Центральный аппарат</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Должность</label>
-        <input type="text" id="prof-pos" placeholder="Например: Старший оперуполномоченный">
-      </div>
-      <div class="form-group">
-        <label>Номер жетона / позывной</label>
-        <input type="text" id="prof-badge" placeholder="Например: 76539">
-      </div>
-
-      <button class="success" style="width: 100%;" onclick="saveProfile()">Сохранить изменения</button>
-      <p id="prof-msg" style="margin-top: 12px; font-size: 13px; color: #4ade80; text-align: center;"></p>
-    </div>
-  </div>
-
-  <!-- Вкладка: Общая история генерации документов -->
-  <div id="registry-view" class="container hidden">
-    <h2 style="margin-bottom:10px;">Общая история генерации документов ФСБ РО</h2>
-    <div class="notice-bar">Доступ к полному архиву выданных номеров открыт только для сотрудников Центрального аппарата (ЦА), Директора ФСБ (ДИР) и руководства системы.</div>
-    <table>
-      <thead>
-        <tr>
-          <th>Рег. номер</th>
-          <th>Тип документа</th>
-          <th>Тема / Основание</th>
-          <th>Исполнитель (сотрудник)</th>
-          <th>Дата и время генерации</th>
-        </tr>
-      </thead>
-      <tbody id="registry-table"></tbody>
-    </table>
-  </div>
-
-  <!-- Вкладка: Администрирование заявок -->
-  <div id="admin-view" class="container hidden">
-    <h2 style="margin-bottom:16px;">Управление доступом сотрудников</h2>
-    <table>
-      <thead>
-        <tr>
-          <th>Никнейм</th>
-          <th>Звание / Должность</th>
-          <th>Отдел / Жетон</th>
-          <th>Статус</th>
-          <th>Действия</th>
-        </tr>
-      </thead>
-      <tbody id="users-table"></tbody>
-    </table>
-  </div>
+  <footer>
+    <span>АИС «Документооборот» ФСБ России Онлайн • По всем вопросам и для связи в ЛС:</span>
+    <button class="discord-pill" onclick="copyDiscord()" title="Нажмите, чтобы скопировать ник Discord">
+      💬 Discord: 1ove7
+    </button>
+  </footer>
 
 <script>
   const SUPABASE_URL = 'https://holuevdsoffdlfqjqlpa.supabase.co';
@@ -444,8 +590,102 @@
   let currentUser = null;
   let currentProfile = null;
   let assignedNumber = null;
+  let allUsersCache = [];
 
-  // Базовые шаблоны для каждого типа документа
+  let snowEnabled = localStorage.getItem('fsb_snow') !== 'false';
+  const canvas = document.getElementById('snow-canvas');
+  const ctx = canvas.getContext('2d');
+  let flakes = [];
+
+  function initSnow() {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    flakes = [];
+    for (let i = 0; i < 95; i++) {
+      const isLeft = Math.random() < 0.5;
+      const sideWidth = Math.max(140, canvas.width * 0.22);
+      const x = isLeft
+        ? Math.random() * sideWidth
+        : canvas.width - Math.random() * sideWidth;
+
+      flakes.push({
+        x: x,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 2.8 + 1.2,
+        d: Math.random() * 1 + 0.4,
+        drift: Math.random() * 0.6 - 0.3
+      });
+    }
+  }
+
+  function drawSnow() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    if (!snowEnabled) {
+      requestAnimationFrame(drawSnow);
+      return;
+    }
+    const isLight = document.body.classList.contains('light-theme');
+    ctx.fillStyle = isLight ? 'rgba(148, 163, 184, 0.75)' : 'rgba(255, 255, 255, 0.75)';
+    ctx.beginPath();
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      ctx.moveTo(f.x, f.y);
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2, true);
+    }
+    ctx.fill();
+
+    for (let i = 0; i < flakes.length; i++) {
+      const f = flakes[i];
+      f.y += f.d;
+      f.x += f.drift;
+      if (f.y > canvas.height) {
+        const isLeft = Math.random() < 0.5;
+        const sideWidth = Math.max(140, canvas.width * 0.22);
+        f.y = -5;
+        f.x = isLeft ? Math.random() * sideWidth : canvas.width - Math.random() * sideWidth;
+      }
+    }
+    requestAnimationFrame(drawSnow);
+  }
+
+  window.addEventListener('resize', initSnow);
+  initSnow();
+  drawSnow();
+
+  function loadSitePreferences() {
+    const savedTheme = localStorage.getItem('fsb_theme') || 'dark';
+    const savedSnow = localStorage.getItem('fsb_snow') !== 'false';
+
+    document.body.classList.toggle('light-theme', savedTheme === 'light');
+    snowEnabled = savedSnow;
+
+    const themeSel = document.getElementById('pref-theme');
+    const snowChk = document.getElementById('pref-snow');
+    if (themeSel) themeSel.value = savedTheme;
+    if (snowChk) snowChk.checked = savedSnow;
+  }
+
+  function updateSitePreferences() {
+    const theme = document.getElementById('pref-theme').value;
+    const snow = document.getElementById('pref-snow').checked;
+
+    localStorage.setItem('fsb_theme', theme);
+    localStorage.setItem('fsb_snow', snow);
+
+    document.body.classList.toggle('light-theme', theme === 'light');
+    snowEnabled = snow;
+  }
+
+  loadSitePreferences();
+
+  function copyDiscord() {
+    navigator.clipboard.writeText('1ove7').then(() => {
+      alert('Никнейм Discord «1ove7» скопирован в буфер обмена!');
+    }).catch(() => {
+      prompt('Скопируйте Discord администратора:', '1ove7');
+    });
+  }
+
   const DOC_TEMPLATES = {
     'РАПОРТ': {
       to: 'Начальнику следственного управления\nФедеральной службы безопасности\nлейтенанту А. Чайке',
@@ -479,10 +719,7 @@
     const tpl = DOC_TEMPLATES[type] || DOC_TEMPLATES['РАПОРТ'];
     const isOrder = ['ПРИКАЗ', 'РАСПОРЯЖЕНИЕ', 'ПОСТАНОВЛЕНИЕ'].includes(type);
 
-    // Сбрасываем присвоенный номер при переключении типа бланка
     assignedNumber = null;
-
-    // Подставляем базовый текст заново
     document.getElementById('doc-to').value = tpl.to;
     document.getElementById('doc-sub').value = tpl.sub;
     document.getElementById('doc-body').value = tpl.body;
@@ -494,7 +731,7 @@
   function toggleAuthMode() {
     isRegisterMode = !isRegisterMode;
     document.getElementById('reg-fields').classList.toggle('hidden', !isRegisterMode);
-    document.getElementById('auth-title').innerText = isRegisterMode ? 'Регистрация сотрудника ФСБ' : 'Вход в систему ФСБ РО';
+    document.getElementById('auth-title').innerText = isRegisterMode ? '❄️ Регистрация сотрудника ФСБ' : '❄️ Вход в систему ФСБ РО';
     document.getElementById('auth-submit-btn').innerText = isRegisterMode ? 'Отправить заявку' : 'Войти';
     document.getElementById('auth-toggle-btn').innerText = isRegisterMode ? 'Уже есть аккаунт? Войти' : 'Подать заявку на регистрацию';
     document.getElementById('auth-msg').innerText = '';
@@ -533,6 +770,7 @@
     document.getElementById('prof-nick').value = profile.nickname || '';
     document.getElementById('prof-rank').value = profile.rank || '';
     document.getElementById('prof-dept').value = profile.department || 'СКР';
+    document.getElementById('prof-dept').disabled = (profile.role !== 'admin');
     document.getElementById('prof-pos').value = profile.position || '';
     document.getElementById('prof-badge').value = profile.badge_number || '';
 
@@ -593,10 +831,13 @@
     const updates = {
       nickname: document.getElementById('prof-nick').value.trim(),
       rank: document.getElementById('prof-rank').value.trim(),
-      department: document.getElementById('prof-dept').value,
       position: document.getElementById('prof-pos').value.trim(),
       badge_number: document.getElementById('prof-badge').value.trim()
     };
+
+    if (currentProfile.role === 'admin') {
+      updates.department = document.getElementById('prof-dept').value;
+    }
 
     const { error } = await sb.from('profiles').update(updates).eq('id', currentUser.id);
     if (error) {
@@ -610,7 +851,7 @@
     renderPreview();
 
     msg.style.color = '#4ade80';
-    msg.innerText = 'Личные данные успешно обновлены и применены к бланкам!';
+    msg.innerText = 'Личные данные успешно обновлены!';
     setTimeout(() => { msg.innerText = ''; }, 3500);
   }
 
@@ -620,10 +861,10 @@
   }
 
   function showTab(tab) {
-    ['editor-view', 'profile-view', 'registry-view', 'admin-view'].forEach(id => {
+    ['editor-view', 'appeal-view', 'profile-view', 'registry-view', 'admin-view'].forEach(id => {
       document.getElementById(id).classList.add('hidden');
     });
-    ['tab-btn-editor', 'tab-btn-profile', 'tab-btn-registry', 'tab-btn-admin'].forEach(id => {
+    ['tab-btn-editor', 'tab-btn-appeal', 'tab-btn-profile', 'tab-btn-registry', 'tab-btn-admin'].forEach(id => {
       const btn = document.getElementById(id);
       if (btn) btn.classList.remove('active');
     });
@@ -633,7 +874,74 @@
     if (activeBtn) activeBtn.classList.add('active');
 
     if (tab === 'registry') loadRegistry();
-    if (tab === 'admin') loadUsers();
+    if (tab === 'admin') {
+      loadUsers();
+      loadAppeals();
+    }
+  }
+
+  async function submitAppeal() {
+    const topic = document.getElementById('appeal-topic').value;
+    const message = document.getElementById('appeal-text').value.trim();
+    const msgEl = document.getElementById('appeal-msg');
+
+    if (!message) {
+      msgEl.style.color = '#f87171';
+      msgEl.innerText = 'Пожалуйста, напишите текст вашего обращения.';
+      return;
+    }
+
+    msgEl.style.color = '#facc15';
+    msgEl.innerText = 'Отправка...';
+
+    const { error } = await sb.from('appeals').insert({
+      author_id: currentUser.id,
+      author_name: `${currentProfile.rank} ${currentProfile.nickname} (${currentProfile.department})`,
+      topic: topic,
+      message: message
+    });
+
+    if (error) {
+      msgEl.style.color = '#f87171';
+      msgEl.innerText = 'Ошибка отправки: ' + error.message;
+      return;
+    }
+
+    document.getElementById('appeal-text').value = '';
+    msgEl.style.color = '#4ade80';
+    msgEl.innerText = 'Ваше обращение успешно отправлено администрации сайта!';
+    setTimeout(() => { msgEl.innerText = ''; }, 4000);
+  }
+
+  async function loadAppeals() {
+    const { data, error } = await sb.from('appeals').select('*').order('created_at', { ascending: false }).limit(50);
+    const tbody = document.getElementById('appeals-table');
+    if (error) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:#f87171;">Таблица обращений ещё не создана в Supabase.</td></tr>`;
+      return;
+    }
+    if (!data || data.length === 0) {
+      tbody.innerHTML = `<tr><td colspan="5" style="color:var(--muted);">Новых обращений пока нет.</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = data.map(a => `
+      <tr>
+        <td>${new Date(a.created_at).toLocaleString('ru-RU')}</td>
+        <td><b>${a.author_name}</b></td>
+        <td>${a.topic}</td>
+        <td style="white-space: pre-wrap;">${a.message}</td>
+        <td>
+          ${a.status === 'resolved'
+            ? '<span class="badge agent">Рассмотрено</span>'
+            : `<button class="success small" onclick="resolveAppeal(${a.id})">Отметить прочитанным</button>`}
+        </td>
+      </tr>
+    `).join('');
+  }
+
+  async function resolveAppeal(id) {
+    await sb.from('appeals').update({ status: 'resolved' }).eq('id', id);
+    loadAppeals();
   }
 
   function renderPreview() {
@@ -747,20 +1055,64 @@
 
   async function loadUsers() {
     const { data } = await sb.from('profiles').select('*').order('created_at', { ascending: false });
+    allUsersCache = data || [];
     const tbody = document.getElementById('users-table');
-    tbody.innerHTML = (data || []).map(u => `
+    tbody.innerHTML = allUsersCache.map(u => `
       <tr>
-        <td><b>${u.nickname}</b><br><small style="color:#94a3b8">${u.email}</small></td>
-        <td>${u.rank}<br><small>${u.position}</small></td>
-        <td>${u.department} (${u.badge_number || '—'})</td>
-        <td><span class="badge ${u.role}">${u.role === 'pending' ? 'Ожидает' : u.role === 'admin' ? 'Руководство' : 'Одобрен'}</span></td>
-        <td>
-          ${u.role === 'pending' ? `<button class="success" onclick="setRole('${u.id}', 'agent')">Одобрить</button>` : ''}
-          ${u.role === 'agent' ? `<button class="secondary" onclick="setRole('${u.id}', 'admin')">Сделать админом</button>` : ''}
-          ${u.id !== currentUser.id ? `<button class="danger" onclick="setRole('${u.id}', 'pending')">Блок</button>` : ''}
+        <td><b>${u.nickname}</b><br><small style="color:var(--muted)">${u.email}</small></td>
+        <td>${u.rank}<br><small>${u.position || '—'}</small></td>
+        <td><b>${u.department}</b> (${u.badge_number || '—'})</td>
+        <td><span class="badge ${u.role}">${u.role === 'pending' ? 'Ожидает' : u.role === 'admin' ? 'Администратор' : 'Сотрудник'}</span></td>
+        <td style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button class="secondary small" onclick="openEditModal('${u.id}')">✏️ Изменить</button>
+          ${u.role === 'pending' ? `<button class="success small" onclick="setRole('${u.id}', 'agent')">Одобрить</button>` : ''}
+          ${u.role === 'agent' ? `<button class="secondary small" onclick="setRole('${u.id}', 'admin')">Выдать Админа</button>` : ''}
+          ${u.id !== currentUser.id ? `<button class="danger small" onclick="setRole('${u.id}', 'pending')">Блок</button>` : ''}
         </td>
       </tr>
     `).join('');
+  }
+
+  function openEditModal(userId) {
+    const u = allUsersCache.find(item => item.id === userId);
+    if (!u) return;
+    document.getElementById('edit-u-id').value = u.id;
+    document.getElementById('edit-u-nick').value = u.nickname || '';
+    document.getElementById('edit-u-rank').value = u.rank || '';
+    document.getElementById('edit-u-dept').value = u.department || 'СКР';
+    document.getElementById('edit-u-pos').value = u.position || '';
+    document.getElementById('edit-u-badge').value = u.badge_number || '';
+    document.getElementById('edit-user-modal').classList.remove('hidden');
+  }
+
+  function closeEditModal() {
+    document.getElementById('edit-user-modal').classList.add('hidden');
+  }
+
+  async function saveAdminUserEdit() {
+    const userId = document.getElementById('edit-u-id').value;
+    const updates = {
+      nickname: document.getElementById('edit-u-nick').value.trim(),
+      rank: document.getElementById('edit-u-rank').value.trim(),
+      department: document.getElementById('edit-u-dept').value,
+      position: document.getElementById('edit-u-pos').value.trim(),
+      badge_number: document.getElementById('edit-u-badge').value.trim()
+    };
+
+    const { error } = await sb.from('profiles').update(updates).eq('id', userId);
+    if (error) {
+      alert('Ошибка сохранения: ' + error.message);
+      return;
+    }
+
+    if (userId === currentUser.id) {
+      currentProfile = { ...currentProfile, ...updates };
+      applyProfileToForms(currentProfile);
+      renderPreview();
+    }
+
+    closeEditModal();
+    loadUsers();
   }
 
   async function setRole(userId, newRole) {
