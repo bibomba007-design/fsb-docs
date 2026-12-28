@@ -207,8 +207,8 @@
       <h3 style="margin-bottom:14px;">Параметры документа</h3>
       
       <div class="form-group">
-        <label>Тип акта</label>
-        <select id="doc-type" onchange="renderPreview()">
+        <label>Тип акта (сбрасывает шаблон документа)</label>
+        <select id="doc-type" onchange="onDocTypeChange()">
           <option value="РАПОРТ">Рапорт</option>
           <option value="ПРИКАЗ">Приказ (с гербом)</option>
           <option value="РАСПОРЯЖЕНИЕ">Распоряжение (с гербом)</option>
@@ -266,14 +266,14 @@
         <span>Поставить гриф «СОВЕРШЕННО СЕКРЕТНО»</span>
       </label>
 
-      <div class="form-group">
-        <label>Кому адресовано (шапка справа, для рапортов)</label>
-        <textarea id="doc-to" rows="3" placeholder="Укажите должность, звание и инициалы руководителя, которому направляется документ (например: Начальнику СУ ФСБ РО лейтенанту А. Чайке)" oninput="renderPreview()"></textarea>
+      <div class="form-group" id="group-doc-to">
+        <label>Кому адресовано (шапка справа)</label>
+        <textarea id="doc-to" rows="3" placeholder="Начальнику следственного управления ФСБ РО лейтенанту А. Чайке" oninput="renderPreview()"></textarea>
       </div>
 
       <div class="form-group">
         <label>Подзаголовок документа (о чём документ)</label>
-        <input type="text" id="doc-sub" placeholder="Кратко укажите суть (например: о начале проведения ОРМ «Наблюдение»)" oninput="renderPreview()">
+        <input type="text" id="doc-sub" placeholder="Кратко укажите суть документа" oninput="renderPreview()">
       </div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
@@ -289,12 +289,12 @@
 
       <div class="form-group">
         <label>Основной текст документа</label>
-        <textarea id="doc-body" rows="6" placeholder="Подробно изложите обстоятельства дела, основание (статью ФЗ или УК РО), проведённые мероприятия или пункты приказа..." oninput="renderPreview()"></textarea>
+        <textarea id="doc-body" rows="7" placeholder="Введите основной текст документа..." oninput="renderPreview()"></textarea>
       </div>
 
       <div class="form-group">
         <label>Должность составителя (внизу слева)</label>
-        <textarea id="doc-author-pos" rows="3" placeholder="Укажите вашу должность и ведомство (заполняется автоматически из Личного кабинета)" oninput="renderPreview()"></textarea>
+        <textarea id="doc-author-pos" rows="3" placeholder="Укажите вашу должность и ведомство" oninput="renderPreview()"></textarea>
       </div>
 
       <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
@@ -400,7 +400,7 @@
     </div>
   </div>
 
-  <!-- Вкладка: Общая история генерации документов (только для ЦА, ДИР и admin) -->
+  <!-- Вкладка: Общая история генерации документов -->
   <div id="registry-view" class="container hidden">
     <h2 style="margin-bottom:10px;">Общая история генерации документов ФСБ РО</h2>
     <div class="notice-bar">Доступ к полному архиву выданных номеров открыт только для сотрудников Центрального аппарата (ЦА), Директора ФСБ (ДИР) и руководства системы.</div>
@@ -445,6 +445,52 @@
   let currentProfile = null;
   let assignedNumber = null;
 
+  // Базовые шаблоны для каждого типа документа
+  const DOC_TEMPLATES = {
+    'РАПОРТ': {
+      to: 'Начальнику следственного управления\nФедеральной службы безопасности\nлейтенанту А. Чайке',
+      sub: 'о проведении оперативно-розыскного мероприятия',
+      body: 'Настоящим докладываю, что в ходе выполнения служебных обязанностей была получена оперативная информация о нарушении законодательства Российского Округа. На основании Федерального закона «О Федеральной службе безопасности» прошу Вашего разрешения на проведение комплекса оперативно-розыскных мероприятий.'
+    },
+    'ПРИКАЗ': {
+      to: '',
+      sub: 'О проведении организационно-штатных и служебных мероприятий',
+      body: 'В соответствии с Федеральным законом «О Федеральной службе безопасности» и в целях повышения эффективности оперативно-служебной деятельности подразделений ФСБ Российского Округа,\n\nПРИКАЗЫВАЮ:\n\n1. Назначить проведение служебной проверки по факту выявленных нарушений.\n2. Личному составу подразделения приступить к исполнению настоящего приказа с момента его подписания.\n3. Контроль за исполнением настоящего приказа оставляю за собой.'
+    },
+    'РАСПОРЯЖЕНИЕ': {
+      to: '',
+      sub: 'Об усилении мер безопасности и режима секретности',
+      body: 'В целях обеспечения государственной безопасности, защиты конституционного строя и пресечения противоправных действий на территории Российского Округа:\n\n1. Перевести дежурные смены и оперативные группы на усиленный режим несения службы.\n2. Руководителям подразделений организовать непрерывный мониторинг оперативной обстановки и докладывать о результатах каждые 2 часа.'
+    },
+    'ПОСТАНОВЛЕНИЕ': {
+      to: '',
+      sub: 'о возбуждении уголовного дела и принятии его к производству',
+      body: 'Рассмотрев материалы проверки и рапорт об обнаружении признаков преступления, руководствуясь Уголовно-процессуальным кодексом Российского Округа,\n\nПОСТАНОВИЛ:\n\n1. Возбудить уголовное дело по признакам преступления, предусмотренного статьёй УК РО.\n2. Уголовное дело принять к своему производству и приступить к расследованию.\n3. Копию настоящего постановления направить надзирающему прокурору.'
+    },
+    'ПРОТОКОЛ': {
+      to: 'Следственное управление\nФСБ Российского Округа',
+      sub: 'допроса / задержания / проведения следственного действия',
+      body: 'Сотрудник ФСБ РО, руководствуясь требованиями Уголовно-процессуального кодекса Российского Округа, в служебном кабинете УФСБ провел следственное действие с участием гражданина.\n\nПеред началом процессуального действия участвующим лицам разъяснены их права, обязанности, ответственность, а также порядок производства действия.\n\nВ ходе проведения зафиксировано следующее:'
+    }
+  };
+
+  function onDocTypeChange() {
+    const type = document.getElementById('doc-type').value;
+    const tpl = DOC_TEMPLATES[type] || DOC_TEMPLATES['РАПОРТ'];
+    const isOrder = ['ПРИКАЗ', 'РАСПОРЯЖЕНИЕ', 'ПОСТАНОВЛЕНИЕ'].includes(type);
+
+    // Сбрасываем присвоенный номер при переключении типа бланка
+    assignedNumber = null;
+
+    // Подставляем базовый текст заново
+    document.getElementById('doc-to').value = tpl.to;
+    document.getElementById('doc-sub').value = tpl.sub;
+    document.getElementById('doc-body').value = tpl.body;
+    document.getElementById('group-doc-to').classList.toggle('hidden', isOrder);
+
+    renderPreview();
+  }
+
   function toggleAuthMode() {
     isRegisterMode = !isRegisterMode;
     document.getElementById('reg-fields').classList.toggle('hidden', !isRegisterMode);
@@ -484,14 +530,12 @@
   }
 
   function applyProfileToForms(profile) {
-    // Заполнение личного кабинета
     document.getElementById('prof-nick').value = profile.nickname || '';
     document.getElementById('prof-rank').value = profile.rank || '';
     document.getElementById('prof-dept').value = profile.department || 'СКР';
     document.getElementById('prof-pos').value = profile.position || '';
     document.getElementById('prof-badge').value = profile.badge_number || '';
 
-    // Автозаполнение конструктора бланков
     document.getElementById('doc-rank').value = profile.rank || '';
     document.getElementById('doc-author-pos').value = `${profile.position || ''}\nФедеральной службы безопасности\nРоссийского Округа`;
     const parts = (profile.nickname || '').trim().split(' ');
@@ -499,13 +543,11 @@
     document.getElementById('doc-initials').value = `${shortName}${profile.badge_number ? ' | ' + profile.badge_number : ''}`;
     document.getElementById('doc-sign-text').value = `${shortName} ${profile.badge_number || ''}`.trim();
 
-    // Подставляем префикс отдела по умолчанию
     const prefixSelect = document.getElementById('doc-prefix');
     if ([...prefixSelect.options].some(o => o.value === profile.department)) {
       prefixSelect.value = profile.department;
     }
 
-    // Проверка доступа к общей истории документов (только ЦА, ДИР или admin)
     const canViewHistory = profile.role === 'admin' || profile.department === 'ЦА' || profile.department === 'ДИР';
     document.getElementById('tab-btn-registry').classList.toggle('hidden', !canViewHistory);
     document.getElementById('tab-btn-admin').classList.toggle('hidden', profile.role !== 'admin');
@@ -535,14 +577,13 @@
     document.getElementById('navbar').classList.remove('hidden');
     applyProfileToForms(profile);
 
-    // Текущая дата по умолчанию
     const months = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
     const now = new Date();
     document.getElementById('doc-date').value = `«${String(now.getDate()).padStart(2, '0')}» ${months[now.getMonth()]} ${now.getFullYear()} г.`;
     document.getElementById('doc-city').value = 'г. Москва';
 
     showTab('editor');
-    renderPreview();
+    onDocTypeChange();
   }
 
   async function saveProfile() {
